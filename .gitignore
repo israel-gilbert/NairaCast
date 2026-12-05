@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+devnet-wallet.json
+*-wallet.json
+*.keypair.json
+market.pda.json
+.DS_Store
