@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NairaCast — Will the Naira close above ₦1,400 on Dec 7?</title>
+  <meta name="description" content="NairaCast: prediction markets for real Nigerian life. Trade YES/NO in USDC on the Naira's Dec 7 NFEM closing rate. Solana devnet demo." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">₦</span> NairaCast</div>
+    <button id="connectBtn" class="btn btn-ghost" type="button">Connect wallet</button>
+  </header>
+
+  <div class="mode-banner" role="status">
+    <strong>DEMO MODE</strong> — simulated trades with play mUSDC. No real money, no
+    on-chain transaction. Live devnet trading runs from the Node scripts in this repo.
+    <span id="walletStatus">Wallet: not connected</span>
+  </div>
+
+  <main class="wrap">
+    <p class="kicker">Prediction markets for real Nigerian life</p>
+    <h1>Will the Naira close above <span class="hl">₦1,400</span> per dollar on Monday, Dec 7?</h1>
+    <p class="sub">
+      Resolved on the Central Bank of Nigeria's published
+      <strong>NFEM closing rate</strong> — the Closing Rate column, not the
+      weighted average. Last closes: ₦1,380 → ₦1,382 → ₦1,384 → ₦1,391.
+    </p>
+
+    <section class="card market-card" aria-label="Market">
+      <div class="market-head">
+        <span class="pill">Solana devnet · mUSDC</span>
+        <span class="pill">Resolves <strong id="countdown">—</strong></span>
+      </div>
+      <div class="prices">
+        <div class="price yes">
+          <span class="side">YES</span>
+          <span class="pct" id="yesPrice">50¢</span>
+          <span class="odds" id="yesOdds">50% chance</span>
+        </div>
+        <div class="price no">
+          <span class="side">NO</span>
+          <span class="pct" id="noPrice">50¢</span>
+          <span class="odds" id="noOdds">50% chance</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div><span>Pool</span><strong id="poolSize">500 tokens</strong></div>
+        <div><span>Demo volume</span><strong id="volume">$0.00</strong></div>
+        <div><span>Demo traders</span><strong id="traders">1 (you)</strong></div>
+      </div>
+      <p class="fine">
+        Market ends Dec 8, 00:00 WAT, after the Dec 7 close is published.
+        Winners: 1 YES/NO token = 1 mUSDC. 2% fee on the USDC leg.
+      </p>
+    </section>
+
+    <section class="card" aria-label="Trade">
+      <h2>Take a side — small stakes</h2>
+      <label class="amount-label" for="amount">Amount (mUSDC)</label>
+      <div class="amount-row">
+        <input id="amount" type="number" min="1" max="1000" step="1" value="5" inputmode="decimal" />
+        <div class="chips" role="group" aria-label="Quick amounts">
+          <button type="button" data-amt="1">1</button>
+          <button type="button" data-amt="5">5</button>
+          <button type="button" data-amt="10">10</button>
+          <button type="button" data-amt="25">25</button>
+        </div>
+      </div>
+      <p class="estimate" id="estimate">5 mUSDC → about 9.7 YES tokens. If YES wins, that's worth 9.7 mUSDC.</p>
+      <div class="trade-btns">
+        <button id="buyYes" class="btn btn-yes" type="button">Buy YES</button>
+        <button id="buyNo" class="btn btn-no" type="button">Buy NO</button>
+      </div>
+      <p class="fine">Demo balance: <strong id="demoBalance">1,000 mUSDC</strong> (mirrors the devnet faucet). Trades settle instantly in the demo.</p>
+      <p id="tradeMsg" class="trade-msg" role="status"></p>
+    </section>
+
+    <section class="card" aria-label="Your position">
+      <h2>Your position</h2>
+      <div class="stats">
+        <div><span>YES tokens</span><strong id="holdYes">0.00</strong></div>
+        <div><span>NO tokens</span><strong id="holdNo">0.00</strong></div>
+        <div><span>If YES wins</span><strong id="winYes">0.00 mUSDC</strong></div>
+        <div><span>If NO wins</span><strong id="winNo">0.00 mUSDC</strong></div>
+      </div>
+      <button id="claimBtn" class="btn btn-amber" type="button" disabled>Claim winnings</button>
+      <p class="fine" id="claimNote">Claim unlocks after the market resolves (Dec 7 close, published Dec 8).</p>
+    </section>
+
+    <section class="card" aria-label="Challenge a friend">
+      <h2>Challenge a friend</h2>
+      <p>Prediction markets are better as an argument. Send this to someone who disagrees with you:</p>
+      <blockquote id="shareText">I say the Naira closes ABOVE ₦1,400 on Dec 7. Prove me wrong on NairaCast — YES is 50¢ right now.</blockquote>
+      <button id="shareBtn" class="btn btn-ghost" type="button">Copy challenge</button>
+      <p id="shareMsg" class="trade-msg" role="status"></p>
+    </section>
+
+    <details class="card demo-only">
+      <summary>Demo controls (demo only — not part of the real market)</summary>
+      <p>Resolve the <em>simulated</em> market to try the claim flow end to end:</p>
+      <div class="trade-btns">
+        <button id="demoResolveYes" class="btn btn-yes" type="button">Demo: resolve YES</button>
+        <button id="demoResolveNo" class="btn btn-no" type="button">Demo: resolve NO</button>
+        <button id="demoReset" class="btn btn-ghost" type="button">Reset demo</button>
+      </div>
+    </details>
+
+    <section class="card next">
+      <h2>Next on NairaCast</h2>
+      <ul>
+        <li>⛽ Will petrol pass ₦1,000/litre in Lagos before Dec 31?</li>
+        <li>⚽ AFCON: will Nigeria reach the semi-finals?</li>
+        <li>🌧️ Will Lagos see rain on Christmas Day?</li>
+      </ul>
+      <p class="fine">The questions Polymarket will never list. One market at a time, voted on by the people who live them.</p>
+    </section>
+
+    <footer>
+      <p>NairaCast is a standalone hackathon build on the $PREDICT pm-AMM (Solana). Not affiliated with Seeker Exchange. Play money on devnet — not financial advice. pm-AMM has no audit and single-key upgrade authority: keep real stakes small.</p>
+      <p>
+        <a href="https://hackathons.solana.com/hackathons/perps-and-prediction-markets">Solana Perps &amp; Prediction Markets hackathon</a> ·
+        <a href="https://predict-pm-amm.dev">pm-AMM docs</a> ·
+        <a href="https://pm-amm-devnet.vercel.app">pm-AMM reference app (devnet)</a>
+      </p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
